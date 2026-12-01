@@ -1,0 +1,45 @@
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 20px 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #dddddd;
+  gap: 20px;
+}
+
+.navbar-logo {
+  font-size: 26px;
+  font-weight: 700;
+  color: #222222;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.navbar-links a:hover {
+  color: #777777;
+}
+
+.navbar-cart {
+  padding: 12px 20px;
+  background-color: #222222;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-block;
+}
