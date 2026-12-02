@@ -5,19 +5,40 @@ export async function fetchProducts() {
     throw new Error("Product API URL is missing.");
   }
 
-  const response = await fetch(API_URL, {
-    method: "GET",
-  });
+  const allProducts = [];
+  const url = new URL(API_URL);
+  let currentPage = 1;
+  let totalPages;
 
-  if (!response.ok) {
-    throw new Error(`Failed to fetch products: ${response.status}`);
-  }
+  do {
+    url.searchParams.set("page", currentPage);
 
-  const data = await response.json();
+    const response = await fetch(url.toString(), {
+      method: "GET",
+    });
 
-  if (!Array.isArray(data?.results)) {
-    throw new Error("Invalid product data format.");
-  }
+    if (!response.ok) {
+      throw new Error(`Failed to fetch products: ${response.status}`);
+    }
 
-  return data;
+    const data = await response.json();
+
+    if (!Array.isArray(data?.results)) {
+      throw new Error("Invalid product data format.");
+    }
+
+    if (!Number.isInteger(data.total_pages) || data.total_pages < 0) {
+      throw new Error("Invalid pagination data.");
+    }
+
+    allProducts.push(...data.results);
+
+    totalPages = data.total_pages;
+    currentPage++;
+  } while (currentPage <= totalPages);
+
+  return {
+    results: allProducts, 
+    count: allProducts.length, //total product
+  };
 }

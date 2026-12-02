@@ -1,20 +1,19 @@
 import { Link } from "react-router-dom";
-import "../CSS/Navbar.css";
 import useCart from "../hooks/useCart";
+import "../CSS/Navbar.css";
 
 export default function Navbar() {
   const { cart } = useCart();
+
   const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+
   return (
     <nav className="navbar">
-      <div className="navbar-logo">React Project</div>
+      <Link to="/" className="navbar-logo">
+        React JS Application
+      </Link>
 
-      <div className="navbar-links">
-        <Link to="/">Home</Link>
-        <Link to="/">Products</Link>
-      </div>
-
-      <Link to="./cart" className="navbar-cart">
+      <Link to="/cart" className="navbar-cart">
         Cart ({totalQuantity})
       </Link>
     </nav>
