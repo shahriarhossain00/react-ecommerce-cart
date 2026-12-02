@@ -1,36 +1,85 @@
 import { useParams } from "react-router-dom";
 import { useState, useEffect } from "react";
-import { fetchProducts } from "../services/productService";
+import DOMPurify from "dompurify";
 import "../CSS/ProductDetails.css";
 import useCart from "../hooks/useCart";
 
+const API_URL = import.meta.env.VITE_PRODUCT_API_URL;
+
 export default function ProductDetails() {
   const { addToCart } = useCart();
-  const { id } = useParams(); //take product id from URL
+  const { id } = useParams();
 
   const [product, setProducts] = useState(null);
-  const [loading, setLoading] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+
     async function loadProducts() {
       setLoading(true);
       setError(null);
       setProducts(null);
 
       try {
-        const data = await fetchProducts();
-        const selectedProduct = data.results.find(
-          (item) => item.id === Number(id),
-        );
-        setProducts(selectedProduct || null);
+        if (!API_URL) {
+          throw new Error("Product API URL is missing.");
+        }
+
+        const url = new URL(API_URL);
+        let currentPage = 1;
+        let totalPages = 1;
+
+        while (currentPage <= totalPages) {
+          url.searchParams.set("page", currentPage);
+
+          const response = await fetch(url.toString(), {
+            method: "GET",
+            signal: controller.signal,
+          });
+
+          if (!response.ok) {
+            throw new Error("Failed to fetch products.");
+          }
+
+          const data = await response.json();
+
+          if (
+            !Array.isArray(data.results) ||
+            !Number.isInteger(data.total_pages) ||
+            data.total_pages < 0
+          ) {
+            throw new Error("Invalid product data.");
+          }
+
+          totalPages = data.total_pages;
+
+          const selectedProduct = data.results.find(
+            (item) => item.id === Number(id),
+          );
+
+          if (selectedProduct) {
+            setProducts(selectedProduct);
+            break;
+          }
+
+          currentPage++;
+        }
       } catch (err) {
-        setError(err.message);
+        if (!controller.signal.aborted) {
+          setError(err.message);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
+
     loadProducts();
+
+    return () => controller.abort();
   }, [id]);
 
   if (loading) return <p>Loading...</p>;
@@ -42,6 +91,7 @@ export default function ProductDetails() {
       <div className="product-details-image">
         <img src={product.main_image} alt={product.name} />
       </div>
+
       <div className="product-details-info">
         <h1>{product.name}</h1>
         <p>Brand: {product.brand_name}</p>
@@ -50,8 +100,14 @@ export default function ProductDetails() {
         <p>DP: {product.dp}</p>
         <p>Stock: {product.stock > 0 ? "In Stock" : "Out of Stock"}</p>
         <p>Available Quantity: {product.stock}</p>
+
         <h3>Description</h3>
-        <p>{product.short_description}</p>
+        <div
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(product.short_description || ""),
+          }}
+        />
+
         <button
           disabled={product.stock <= 0}
           onClick={() => addToCart(product)}

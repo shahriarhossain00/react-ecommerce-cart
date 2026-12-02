@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { fetchProducts } from "../services/productService";
 import ProductGrid from "../components/ProductGrid";
 import "../CSS/Home.css";
+
+const API_URL = import.meta.env.VITE_PRODUCT_API_URL;
 
 export default function Home() {
   const [products, setProducts] = useState([]);
@@ -10,12 +11,39 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBrand, setSelectedBrand] = useState("");
   const [sortOrder, setSortOrder] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
 
   useEffect(() => {
+    console.count("Home effect executed");
     async function loadProducts() {
       try {
-        const data = await fetchProducts();
+        if (!API_URL) {
+          throw new Error("Product API URL is missing.");
+        }
+
+        const url = new URL(API_URL);
+
+        url.searchParams.set("page", currentPage);
+
+        console.count("API request");
+
+        const response = await fetch(url.toString(), {
+          method: "GET",
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch products: ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data?.results)) {
+          throw new Error("Invalid product data format.");
+        }
+
         setProducts(data.results);
+        setTotalPages(data.total_pages);
       } catch (err) {
         setError(err.message);
       } finally {
@@ -24,7 +52,15 @@ export default function Home() {
     }
 
     loadProducts();
-  }, []);
+  }, [currentPage]);
+
+  //scroll to top when page changes
+  useEffect(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  }, [currentPage]);
 
   //array of product, which product match with search
   const filteredProducts = products.filter((product) => {
@@ -87,10 +123,10 @@ export default function Home() {
 
       <select
         aria-label="Sort by price"
-        value={sortOrder}  //taking selected option from State
+        value={sortOrder} //taking selected option from State
         onChange={(event) => setSortOrder(event.target.value)} //State update when option is changing
       >
-        <option value="">Default</option>  
+        <option value="">Default</option>
         <option value="low-to-high">Price: Low to High</option>
         <option value="high-to-low">Price: High to Low</option>
       </select>
@@ -102,6 +138,26 @@ export default function Home() {
       ) : (
         <ProductGrid products={sortedProducts} />
       )}
+
+      <div className="pagination">
+        <button
+          onClick={() => setCurrentPage(currentPage - 1)}
+          disabled={currentPage <= 1}
+        >
+          Previous
+        </button>
+
+        <span>
+          Page {currentPage} of {totalPages}
+        </span>
+
+        <button
+          onClick={() => setCurrentPage(currentPage + 1)}
+          disabled={currentPage >= totalPages}
+        >
+          Next
+        </button>
+      </div>
     </div>
   );
 }

@@ -6,7 +6,7 @@ export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   return (
     <div className="product-card">
-      <Link to={`/product/${product.id}`} className="product-link">
+      <Link to={`/product/${product.id}`} className="product-link">  {/*Dynamic url*/}
         <img src={product.main_image} alt={product.name} />
         <h3>{product.name}</h3>
       </Link>
