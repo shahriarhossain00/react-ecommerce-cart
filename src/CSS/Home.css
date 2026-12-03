@@ -69,3 +69,38 @@
   color: #8b9992;
   cursor: not-allowed;
 }
+
+.products-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.products-toolbar p {
+  color: #777;
+  margin: 0;
+}
+
+.top-pagination {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .products-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .top-pagination {
+    width: 100%;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .top-pagination button {
+    padding: 8px 14px;
+  }
+}

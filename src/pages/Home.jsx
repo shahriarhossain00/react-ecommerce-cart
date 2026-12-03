@@ -131,7 +131,29 @@ export default function Home() {
         <option value="high-to-low">Price: High to Low</option>
       </select>
 
-      <p>{filteredProducts.length} products found</p>
+      <div className="products-toolbar">
+        <p>{filteredProducts.length} products found</p>
+
+        <div className="pagination top-pagination">
+          <button
+            onClick={() => setCurrentPage(currentPage - 1)}
+            disabled={currentPage <= 1}
+          >
+            Previous
+          </button>
+
+          <span>
+            Page {currentPage} of {totalPages}
+          </span>
+
+          <button
+            onClick={() => setCurrentPage(currentPage + 1)}
+            disabled={currentPage >= totalPages}
+          >
+            Next
+          </button>
+        </div>
+      </div>
 
       {filteredProducts.length === 0 ? (
         <p>No products found.</p>
