@@ -88,16 +88,30 @@ export function CartProvider({ children }) {
     );
   }
   function decreaseQuantity(id) {
+    const selectedItem = cart.find((item) => item.id === id);
+
+    if (!selectedItem) return;
+
+    if (selectedItem.quantity <= 1) {
+      removeFromCart(id);
+      return;
+    }
+
     setCart((prevCart) =>
       prevCart.map((item) =>
-        item.id === id && item.quantity > 1
-          ? { ...item, quantity: item.quantity - 1 }
-          : item,
+        item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
       ),
     );
   }
+
   function removeFromCart(id) {
     setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+
+    setNotification({
+      open: true,
+      message: "Product removed from cart!",
+      severity: "success",
+    });
   }
 
   return (

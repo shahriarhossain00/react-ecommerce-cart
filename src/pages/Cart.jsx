@@ -1,9 +1,21 @@
+import { useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
 import useCart from "../hooks/useCart";
 import "../CSS/Cart.css";
 
 export default function Cart() {
   const { cart, increaseQuantity, decreaseQuantity, removeFromCart } =
     useCart();
+  const navigate = useNavigate();
+  const previousCartLength = useRef(cart.length);
+
+  useEffect(() => {
+    if (previousCartLength.current > 0 && cart.length === 0) {
+      navigate("/", { replace: true });
+    }
+
+    previousCartLength.current = cart.length;
+  }, [cart.length, navigate]);
 
   const totalPrice = cart.reduce(
     (total, item) => total + item.dp * item.quantity,
@@ -27,12 +39,7 @@ export default function Cart() {
             <p>Price: {item.dp} TK</p>
 
             <div className="quantity-controls">
-              <button
-                onClick={() => decreaseQuantity(item.id)}
-                disabled={item.quantity <= 1}
-              >
-                -
-              </button>
+              <button onClick={() => decreaseQuantity(item.id)}>-</button>
 
               <p>{item.quantity}</p>
 
