@@ -91,7 +91,9 @@ export default function Home() {
     ...new Set(products.map((product) => product.brand_name).filter(Boolean)), //remove the duplicate brand //taking brand name from all product
   ];
 
-  if (loading) return <p>Loading products...</p>;
+  if (loading) {
+    return <div className="loading-products">Loading...</div>;
+  }
   if (error) return <p>{error}</p>;
 
   return (
@@ -133,26 +135,6 @@ export default function Home() {
 
       <div className="products-toolbar">
         <p>{filteredProducts.length} products found</p>
-
-        <div className="pagination top-pagination">
-          <button
-            onClick={() => setCurrentPage(currentPage - 1)}
-            disabled={currentPage <= 1}
-          >
-            Previous
-          </button>
-
-          <span>
-            Page {currentPage} of {totalPages}
-          </span>
-
-          <button
-            onClick={() => setCurrentPage(currentPage + 1)}
-            disabled={currentPage >= totalPages}
-          >
-            Next
-          </button>
-        </div>
       </div>
 
       {filteredProducts.length === 0 ? (
@@ -161,23 +143,32 @@ export default function Home() {
         <ProductGrid products={sortedProducts} />
       )}
 
-      <div className="pagination">
+      <div className="fixed-pagination">
         <button
           onClick={() => setCurrentPage(currentPage - 1)}
           disabled={currentPage <= 1}
+          aria-label="Previous page"
         >
-          Previous
+          ‹
         </button>
 
-        <span>
-          Page {currentPage} of {totalPages}
-        </span>
+        {Array.from({ length: totalPages }, (_, index) => (
+          <button
+            key={index + 1}
+            className={currentPage === index + 1 ? "active" : ""}
+            onClick={() => setCurrentPage(index + 1)}
+            aria-current={currentPage === index + 1 ? "page" : undefined}
+          >
+            {index + 1}
+          </button>
+        ))}
 
         <button
           onClick={() => setCurrentPage(currentPage + 1)}
           disabled={currentPage >= totalPages}
+          aria-label="Next page"
         >
-          Next
+          ›
         </button>
       </div>
     </div>

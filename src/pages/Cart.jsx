@@ -23,7 +23,7 @@ export default function Cart() {
   );
 
   if (cart.length === 0) {
-    return <h2>Your cart is empty.</h2>;
+    return <h2 className="empty-cart-page">Your cart is empty.</h2>;
   }
 
   return (

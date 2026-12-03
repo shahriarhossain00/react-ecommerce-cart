@@ -1,0 +1,23 @@
+.cart-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-bottom: 10px;
+}
+
+.cart-modal-close {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 8px;
+  background-color: #fee2e2;
+  color: #dc2626;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cart-modal-close:hover {
+  background-color: #dc2626;
+  color: white;
+}

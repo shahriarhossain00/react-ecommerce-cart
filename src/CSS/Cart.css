@@ -85,3 +85,14 @@
     width: 100%;
   }
 }
+
+.empty-cart-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0;
+}

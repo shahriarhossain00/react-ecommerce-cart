@@ -82,7 +82,9 @@ export default function ProductDetails() {
     return () => controller.abort();
   }, [id]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) {
+    return <div className="loading-details">Loading...</div>;
+  }
   if (error) return <p>{error}</p>;
   if (!product) return <p>Product not found.</p>;
 

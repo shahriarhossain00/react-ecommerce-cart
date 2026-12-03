@@ -1,7 +1,7 @@
 #products {
   max-width: 1440px;
   margin: auto;
-  padding: 30px 5%;
+  padding: 30px 5% 110px;
 }
 
 #products h1 {
@@ -29,47 +29,7 @@
   margin-bottom: 15px;
 }
 
-@media (max-width: 600px) {
-  #products input,
-  #products select {
-    width: 100%;
-    margin-right: 0;
-  }
-}
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  margin: 35px 0;
-  font-size: 18px;
-  font-weight: 600;
-  color: #214d40;
-}
-
-.pagination button {
-  padding: 10px 24px;
-  font-size: 16px;
-  font-weight: 500;
-  background-color: #214d40;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.pagination button:hover:not(:disabled) {
-  background-color: #16382e;
-}
-
-.pagination button:disabled {
-  background-color: #dce3df;
-  color: #8b9992;
-  cursor: not-allowed;
-}
-
+/* Products toolbar */
 .products-toolbar {
   display: flex;
   justify-content: space-between;
@@ -84,23 +44,86 @@
   margin: 0;
 }
 
-.top-pagination {
-  margin: 0;
+/* Fixed pagination */
+.fixed-pagination {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background-color: white;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
+.fixed-pagination button {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: white;
+  color: var(--primary);
+  border: 1px solid #dce3df;
+  border-radius: 50%;
+
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.fixed-pagination button:hover:not(:disabled) {
+  background-color: #e5ede9;
+}
+
+.fixed-pagination button.active,
+.fixed-pagination button.active:hover {
+  background-color: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.fixed-pagination button:disabled {
+  background-color: #f5f5f5;
+  color: #b5bdb8;
+  cursor: not-allowed;
+}
+
+/* Responsive design */
 @media (max-width: 600px) {
-  .products-toolbar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .top-pagination {
-    width: 100%;
+  .fixed-pagination {
+    bottom: 0;
+    right: 0;
+    left: 0;
     justify-content: center;
-    gap: 10px;
+    gap: 6px;
+    border-radius: 12px 12px 0 0;
+    padding: 12px 10px;
   }
 
-  .top-pagination button {
-    padding: 8px 14px;
+  .fixed-pagination button {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
   }
+}
+
+.loading-products {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--primary);
 }

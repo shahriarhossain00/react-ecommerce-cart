@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import useCart from "../hooks/useCart";
+import CartDrawer from "./CartDrawer";
 import "../CSS/Navbar.css";
 
 export default function Navbar() {
   const { cart } = useCart();
+
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
 
@@ -13,9 +17,11 @@ export default function Navbar() {
         React JS Application
       </Link>
 
-      <Link to="/cart" className="navbar-cart">
+      <button className="navbar-cart" onClick={() => setDrawerOpen(true)}>
         Cart ({totalQuantity})
-      </Link>
+      </button>
+
+      <CartDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </nav>
   );
 }
