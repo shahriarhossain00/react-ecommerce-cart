@@ -127,7 +127,7 @@ export function CartProvider({ children }) {
       {children}
       <Snackbar
         open={notification.open}
-        autoHideDuration={5000}
+        autoHideDuration={4000}
         anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
         onClose={() => setNotification((prev) => ({ ...prev, open: false }))}
       >
